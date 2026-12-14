@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloc-notes Tik0.Hub</title>
+<link rel="stylesheet" href="style.css">
+<script src="auth.js"></script>
+<script>requireLogin();</script>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>Tik0.Hub</h1>
+  <a class="back show" href="index.html">← Retour au menu</a>
+</header>
+
+<section class="page active" id="page-notes">
+  <h2>Bloc-notes</h2>
+  <textarea id="notesText" placeholder="Écris tes notes ici..."></textarea>
+  <p id="etat" class="etat" role="status"></p>
+</section>
+
+<script>
+  const zone = document.getElementById("notesText");
+  zone.value = localStorage.getItem("notesText") || "";
+
+  zone.addEventListener("input", function () {
+    localStorage.setItem("notesText", zone.value);
+    const mots = zone.value.trim().split(/\s+/).filter(Boolean).length;
+    document.getElementById("etat").textContent = "Enregistré · " + mots + " mot(s)";
+  });
+</script>
+
+</body>
+</html>

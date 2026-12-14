@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porte-documents Tik0.Hub</title>
+<link rel="stylesheet" href="style.css">
+<script src="auth.js"></script>
+<script>requireLogin();</script>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>Tik0.Hub</h1>
+  <a class="back show" href="index.html">← Retour au menu</a>
+</header>
+
+<section class="page active" id="page-docs">
+  <h2>Porte-documents</h2>
+  <input type="file" id="fileInput" multiple onchange="addDocs()">
+  <p id="etat" class="etat" role="status"></p>
+  <ul id="docList"></ul>
+  <p class="etat">Les fichiers sont enregistrés dans ce navigateur uniquement. Garde une copie ailleurs.</p>
+</section>
+
+<script>
+  // Stockage persistant des fichiers (IndexedDB)
+  const base = new Promise(function (ok, ko) {
+    const req = indexedDB.open("tik0hub", 1);
+    req.onupgradeneeded = function () { req.result.createObjectStore("docs", { autoIncrement: true }); };
+    req.onsuccess = function () { ok(req.result); };
+    req.onerror = function () { ko(req.error); };
+  });
+
+  async function transaction(mode, action) {
+    const db = await base;
+    return new Promise(function (ok, ko) {
+      const tx = db.transaction("docs", mode);
+      const req = action(tx.objectStore("docs"));
+      tx.oncomplete = function () { ok(req.result); };
+      tx.onerror = tx.onabort = function () { ko(tx.error); };
+    });
+  }
+
+  function erreur() {
+    document.getElementById("etat").textContent = "Le stockage a échoué (espace plein ou navigation privée).";
+  }
+
+  async function addDocs() {
+    const input = document.getElementById("fileInput");
+    try {
+      for (const file of input.files) await transaction("readwrite", function (s) { return s.add(file); });
+    } catch (e) { erreur(); }
+    input.value = "";
+    renderDocs();
+  }
+
+  async function renderDocs() {
+    try {
+      const cles = await transaction("readonly", function (s) { return s.getAllKeys(); });
+      const files = await transaction("readonly", function (s) { return s.getAll(); });
+      const list = document.getElementById("docList");
+      list.innerHTML = "";
+      files.forEach(function (file, i) {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(file);
+        a.download = a.textContent = file.name;
+        const del = document.createElement("button");
+        del.className = "del";
+        del.textContent = "Supprimer";
+        del.onclick = async function () {
+          if (!del.dataset.sur) { del.dataset.sur = "1"; del.textContent = "Confirmer"; return; }
+          await transaction("readwrite", function (s) { return s.delete(cles[i]); });
+          renderDocs();
+        };
+        li.append(a, del);
+        list.appendChild(li);
+      });
+    } catch (e) { erreur(); }
+  }
+  renderDocs();
+</script>
+
+</body>
+</html>
