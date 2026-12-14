@@ -1,14 +1,16 @@
 # Tik0.Hub
 
-Site web personnel tout-en-un : emplois du temps, messagerie, to-do list, ...
+Beta Site web personnel Home (non securisée)
 
 ## Fonctionnalités
 
-- **Emploi du temps Cours** : ouvre directement le portail ADE de l'université
-- **Emploi du temps Entreprise** : ouvre le PDF du planning
-- **Messagerie** : accès rapide à la messagerie (réservé au compte principal)
-- **To-do list** : ajout / cochage / suppression de tâches, propre à chaque type de compte
-- **Résumé des tâches** : mini-widget affiché en haut à gauche du menu, avec cases à cocher
+- **Emploi du temps Cours**
+- **Emploi du temps Entreprise**
+- **Messagerie** 
+- **To-do list** : à refaire
+- **porte document** : à refaire
 - **Portfolio** : link vers portfolio
+- **note** : à refaire
+- **amelioration** : hebergement,securisation
 
 
