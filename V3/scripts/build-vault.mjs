@@ -3,7 +3,8 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 const c = globalThis.crypto;
 
-const motDePasse = process.env.SITE_PASSWORD || "";
+// trim : un secret collé contient souvent un espace ou un retour à la ligne invisible en fin de texte
+const motDePasse = (process.env.SITE_PASSWORD || "").trim();
 if (motDePasse.length < 1) {
   console.error("SITE_PASSWORD manquant (secret GitHub).");
   process.exit(1);
@@ -32,4 +33,4 @@ const cle = await c.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, h
 const data = new Uint8Array(await c.subtle.encrypt({ name: "AES-GCM", iv }, cle, enc.encode(JSON.stringify(menu))));
 const b64 = (u) => Buffer.from(u).toString("base64");
 writeFileSync("site/vault.json", JSON.stringify({ v: 1, iter, salt: b64(salt), iv: b64(iv), data: b64(data) }));
-console.log("site/vault.json créé.");
+console.log("site/vault.json créé (" + menu.length + " groupes).");
