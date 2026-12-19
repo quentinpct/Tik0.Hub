@@ -25,7 +25,7 @@ async function ouvrirCoffre(motDePasse) {
   if (!r.ok) throw new Error("coffre introuvable");
   const v = await r.json();
   const b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
-  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(motDePasse), "PBKDF2", false, ["deriveKey"]);
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(motDePasse.trim()), "PBKDF2", false, ["deriveKey"]);
   const cle = await crypto.subtle.deriveKey(
     { name: "PBKDF2", salt: b64(v.salt), iterations: v.iter, hash: "SHA-256" },
     base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
