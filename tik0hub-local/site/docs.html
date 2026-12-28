@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css">
+<title>Porte-documents Tik0.Hub</title>
+</head><body>
+<header class="topbar">
+  <h1>Tik0.Hub</h1>
+  <div class="topbar-right"><a class="back" href="index.html">← Menu</a><button id="logout">Déconnexion</button></div>
+</header>
+<section class="page"><h2>Porte-documents</h2>
+<input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg">
+<p id="statut" class="del" role="status"></p><ul id="docList"></ul>
+<p>PDF, PNG ou JPG, 5 Mo max. Les fichiers restent sur cet appareil et ce navigateur : ils ne sont pas synchronisés.</p></section>
+<script src="auth.js"></script><script src="db.js"></script><script src="docs.js"></script>
+</body></html>

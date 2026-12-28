@@ -1,0 +1,20 @@
+[
+  { "nom": "Apps", "items": [
+    { "titre": "Portfolio", "desc": "Qui je suis et ce que je construis.", "url": "https://quentinpct.github.io/portfolio/", "acces": "Public" },
+    { "titre": "Tiko", "desc": "Mon site Tiko.", "url": "", "acces": "Public" }
+  ]},
+  { "nom": "Études", "items": [
+    { "titre": "Cours", "desc": "Emploi du temps des cours sur ADE.", "url": "https://ade-consult.univ-cotedazur.fr/?profile=student", "acces": "Compte UniCA" },
+    { "titre": "Notes", "desc": "Mes notes de l'IUT.", "url": "https://iut-notes.unice.fr/", "acces": "Compte UniCA" },
+    { "titre": "Entreprise", "desc": "Emploi du temps en entreprise.", "url": "note.html?k=entreprise", "acces": "Cet appareil" },
+    { "titre": "Porte-documents", "desc": "Tes fichiers, gardés sur cet appareil.", "url": "docs.html", "acces": "Cet appareil" }
+  ]},
+  { "nom": "Outils", "items": [
+    { "titre": "Bloc-notes", "desc": "Des notes enregistrées pendant que tu écris.", "url": "note.html?k=notes", "acces": "Cet appareil" },
+    { "titre": "To-do list", "desc": "Tes tâches, gardées sur cet appareil.", "url": "todo.html", "acces": "Cet appareil" },
+    { "titre": "Dépenses", "desc": "Suivi des dépenses dans Google Sheets.", "url": "https://docs.google.com/spreadsheets/d/REMPLACE_PAR_TON_ID/edit", "acces": "Compte Google" }
+  ]},
+  { "nom": "Communication", "items": [
+    { "titre": "Messagerie", "desc": "La boîte mail universitaire sur Outlook.", "url": "https://outlook.cloud.microsoft/mail/?realm=unice.fr#path=/mail", "acces": "Compte Microsoft" }
+  ]}
+]
