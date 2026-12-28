@@ -3,8 +3,14 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 const c = globalThis.crypto;
 
-// trim : un secret collé contient souvent un espace ou un retour à la ligne invisible en fin de texte
-const motDePasse = (process.env.SITE_PASSWORD || "").trim();
+// Un secret peut arriver avec un BOM / des espaces invisibles, ou encodé en base64 (préfixe "b64:", utilisé par DEPLOYER.bat).
+function lireSecret(v) {
+  v = (v || "").replace(/^\uFEFF/, "").trim();
+  if (v.startsWith("b64:")) v = Buffer.from(v.slice(4).replace(/\s/g, ""), "base64").toString("utf8");
+  return v.replace(/^\uFEFF/, "").trim();
+}
+
+const motDePasse = lireSecret(process.env.SITE_PASSWORD);
 if (motDePasse.length < 1) {
   console.error("SITE_PASSWORD manquant (secret GitHub).");
   process.exit(1);
@@ -12,11 +18,14 @@ if (motDePasse.length < 1) {
 if (motDePasse.length < 16) {
   console.warn("::warning::Mot de passe de moins de 16 caractères : le coffre est public et ce mot de passe peut être deviné hors ligne en quelques minutes. Ne mets rien de sensible dans le menu.");
 }
-const brut = process.env.SITE_MENU || (existsSync("private/menu.json") ? readFileSync("private/menu.json", "utf8") : "");
-let menu;
-try { menu = JSON.parse(brut); } catch (e) { menu = null; }
+
+const brut = lireSecret(process.env.SITE_MENU) || (existsSync("private/menu.json") ? readFileSync("private/menu.json", "utf8").replace(/^\uFEFF/, "") : "");
+let menu = null;
+let detail = "";
+try { menu = JSON.parse(brut); } catch (e) { const m = /position (\d+)/.exec(e.message); detail = "erreur de syntaxe JSON" + (m ? " à la position " + m[1] : ""); } // pas de morceau du secret dans les journaux publics
 if (!Array.isArray(menu)) {
-  console.error("SITE_MENU manquant ou invalide : voir menu.example.json pour le format.");
+  console.error("SITE_MENU manquant ou invalide (voir menu.example.json). Diagnostic : longueur " + brut.length +
+    ", premier caractère code " + (brut.length ? brut.charCodeAt(0) : "aucun") + ", " + (detail || "ce n'est pas une liste JSON") + ".");
   process.exit(1);
 }
 const OK = /^(https:\/\/[^\s"'<>]+|[a-z]+\.html(\?k=[a-z]+)?)$/;

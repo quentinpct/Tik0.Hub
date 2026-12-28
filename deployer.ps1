@@ -90,9 +90,13 @@ git remote add origin "https://github.com/$full.git"
 
 # 5) Secrets + activation de Pages (avant l'envoi, pour que le premier déploiement soit le bon)
 Write-Host "[5/6] Secrets et GitHub Pages..."
-$mdp | gh secret set SITE_PASSWORD --repo $full
+# Base64 en ASCII : le texte arrive intact chez GitHub, sans problème d'accents ni d'encodage PowerShell
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+$mdpB64 = "b64:" + [Convert]::ToBase64String($utf8.GetBytes($mdp))
+$menuB64 = "b64:" + [Convert]::ToBase64String($utf8.GetBytes($menu))
+$mdpB64 | gh secret set SITE_PASSWORD --repo $full
 Verifier "Impossible d'enregistrer le secret SITE_PASSWORD."
-$menu | gh secret set SITE_MENU --repo $full
+$menuB64 | gh secret set SITE_MENU --repo $full
 Verifier "Impossible d'enregistrer le secret SITE_MENU."
 $mdp = $null
 gh api -X POST "repos/$full/pages" -f build_type=workflow *> $null
